@@ -1,0 +1,45 @@
+<header class="main-header">
+    <div class="header-container">
+        <a href="/" class="logo">Library</a>
+        
+        <nav class="navbar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="/api/books" class="nav-link">Books</a></li>
+                <li class="nav-item"><a href="/api/authors" class="nav-link">Authors</a></li>
+                <li class="nav-item dropdown">
+                    <a href="/api/genres" class="nav-link">Genres</a>
+
+                    <ul class="dropdown-menu">
+                        <% genres.forEach(genre => { %>
+                            <li class="dropdown-item">
+                                <a href="/api/books/<%= genre.genre_id %>">
+                                    <%= genre.name %>
+                                </a>
+                            </li>
+                        <% }); %>
+                    </ul>
+                </li>
+                <% if(user && user.user_role === 'user') { %>
+                    <li class="nav-item">
+                        <form action="/api/books/mybooks" method="GET">
+                            <button type="submit" class="logout-button">My Books</button>
+                        </form>
+                    </li>
+                <% } %>
+                <% if(user) {%>
+                    <li class="nav-item">
+                        <form class="logout-form" action="/api/logout" method="GET">
+                            <button type="submit" class="logout-button">Logout</button>
+                        </form>
+                    </li>
+                <%  } else { %>
+                    <li class="nav-item">
+                        <form class="logout-form" action="/api/auth" method="GET">
+                            <button type="submit" class="logout-button">Sign In</button>
+                        </form>
+                    </li>
+                <% } %>
+            </ul>
+        </nav>
+    </div>
+</header>

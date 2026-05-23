@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head') %>
+<body>
+    <div class="container bg-pic">
+        <div class="reg-page">
+            <h1 class="reg-title">Create a profile</h1>
+            <form class="reg-form" method='POST' action="/api/register">
+                <label for="username">Create name</label>
+                <input type="text" name="username" class="input-username" required/>
+        
+                <label for="password">Create password</label>
+                <input type="password" name="password" class="input-pass" required/>
+                <button class='form-button' type="submit">Register</button>
+                <% if(error)  {%>
+                    <p class="error-message"><%= error %></p>
+                <% } %>
+                <a class="form-link" href="/api/auth">Have a profile already? Log in here</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

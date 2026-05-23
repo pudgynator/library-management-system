@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head') %>  
+<body>
+    <%- include('partials/header') %>
+    <div class="container">
+        <h1 class="hero-title">List of Genres</h1>
+
+        <table class="genre_table">
+            <thead class="table__head">
+                <tr>
+                    <th>ID</th>
+                    <th>Genre</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if( genres.length > 0 )  {%>
+                <% genres.forEach(genre => {  %>
+                    <tr>
+                        <td><%= genre.genre_id %></td>
+                        <td><%= genre.name %></td>
+                    </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td">No genres found</td>
+                    </tr>
+                <% }; %>
+            </tbody>
+        </table>
+    </div>
+    <%- include('partials/footer')%>
+</body>
+</html>

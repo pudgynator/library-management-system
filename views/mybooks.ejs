@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head') %>  
+<body>
+    <%- include('partials/header') %>
+    <div class="container">
+        <h1 class="hero-title">Books I have</h1>
+
+        <table class="book_table">
+            <thead class="table__head">
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Genre</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if( books.length > 0 )  {%>
+                <% books.forEach(book=> {  %>
+                    <tr>
+                        <td><%= book.id %></td>
+                        <td><%= book.title %></td>
+                        <td><%= book.genre %></td>
+                        <td>
+                            <form action="/api/books/return/<%=book.id %>" method="post">
+                                <button type="submit" class="save-button">Return</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td>No information found</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+    <%- include('partials/footer')%>
+</body>
+</html>
