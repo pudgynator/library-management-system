@@ -9,10 +9,10 @@ body {
 
 .container {
     min-height: 100vh;
-    padding: 0px 15px;
-    
+    padding: 0px 15px; 
 }
 
+/* header  */
 .main-header {
     background-color:  #8c7355;
     padding: 15px 0;
@@ -61,24 +61,8 @@ body {
     
 }
 
-
-.logout-button {
-    font: inherit;
-    border: none;
-    background: none;
-    margin: 0;
-    color:#210F04;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-.logout-button:hover {
-    color: #F2D0A4;
-}
-
 .dropdown {
     position: relative;
-
 }
 
 .dropdown-menu {
@@ -123,6 +107,21 @@ body {
     transform: translateY(0);
 }
 
+.logout-button {
+    font: inherit;
+    border: none;
+    background: none;
+    margin: 0;
+    color:#210F04;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logout-button:hover {
+    color: #F2D0A4;
+}
+
+
 .hero-title {
     justify-self: center ;
 }
@@ -136,23 +135,8 @@ body {
     border-top: 3px solid #5c4a3c;
     font-size: 14px;
 }
-.footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
-}
 
-.footer-copy {
-    margin: 0;
-}
 
-.footer-credits {
-    margin: 0;
-    font-style: italic;
-}
 
 .form-search, .admin-form {
     display: flex;
@@ -173,10 +157,7 @@ body {
 }
 
 
-.form-input {
-    flex: 1;                
-    min-width: 200px;       
-    max-width: 350px;        
+.form-input, .admin-input {
     padding: 10px 14px;
     font-size: 12px;
     color: hsl(0, 0%, 20%);
@@ -187,22 +168,20 @@ body {
     transition: all 0.3s ease;
 }
 
-.form-input:focus, .admin-input:focus {
-    border-color: #210F04;   
-    box-shadow: 0 0 0 3px rgba(140, 115, 85, 0.15); 
+.form-input {
+    flex: 1;                
+    min-width: 200px;       
+    max-width: 350px;        
 }
 
 .admin-input {
     max-width: 200px; 
     min-width: 100px;              
-    padding: 10px 14px;
-    font-size: 14px;
-    color: hsl(0, 0%, 20%);
-    background-color: #ffffff;
-    border: 1px solid #5c4a3c;
-    border-radius: 8px;
-    outline: none;         
-    transition: all 0.3s ease;
+}
+
+.form-input:focus, .admin-input:focus {
+    border-color: #210F04;   
+    box-shadow: 0 0 0 3px rgba(140, 115, 85, 0.15); 
 }
 
 .details-button {
@@ -245,11 +224,7 @@ body {
   transition: border-color 0.2s ease;
 }
 
-.genre_table {
-    width: 50%;
-    margin: 0 auto;
-}
-
+/* tables */
 .book_table,
 .genre_table {
     border: 1px solid #5c4a3c;
@@ -257,6 +232,11 @@ body {
     background-color: #ffffff;
     text-align: left;
     font-size: 15px;
+}
+
+.genre_table {
+    width: 50%;
+    margin: 0 auto;
 }
 
 .book_table {
@@ -308,6 +288,10 @@ body {
 
 
 /* admin actions */
+.admin-panel {
+    margin-bottom: 20px;
+}
+
 .admin-actions {
     display: flex;
     align-items: center;
@@ -325,7 +309,7 @@ body {
 .edit-title-input,
 .edit-genre-selection {
   padding: 8px 12px;
-  font-size: 14px;
+  font-size: 12px;
   font-family: inherit;
   border: 1px solid #5c4033; 
   border-radius: 8px;
@@ -402,8 +386,7 @@ body {
 }
 
 
-/* Login page */
-
+/* Login page, register page */
 .login-page, .reg-page {
     height: 100vh;
     padding: 40px;
@@ -506,8 +489,21 @@ label {
     z-index: -1;
 }
 
-/* add book form */
+/* footer */
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
 
-.admin-panel {
-    margin-bottom: 20px;
+.footer-copy {
+    margin: 0;
+}
+
+.footer-credits {
+    margin: 0;
+    font-style: italic;
 }
